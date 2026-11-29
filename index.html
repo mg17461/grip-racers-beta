@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/grip-racers-beta/mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><title>Grip Racers — Neon Harbor</title>
 <link rel="preload" href="/grip-racers-beta/art/world-tour.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="/grip-racers-beta/assets/index-d9D8Pv2j.js"></script>
+  <script type="module" crossorigin src="/grip-racers-beta/assets/index-D-wMVnNF.js"></script>
 </head>
 <body>
 <div id="startup-status" role="status" style="position:fixed;z-index:100;inset:0;display:grid;place-content:center;background:#07101b;color:#e6f8ff;font:600 16px system-ui">Loading Grip Racers…</div>
@@ -113,17 +113,13 @@
     <div id="survival-result-content" hidden></div>
     <div class="failure-actions"><button id="drill-retry" class="primary">Try again ↗</button><button id="drill-map" class="secondary">Level Map</button></div>
   </dialog>
-  <dialog id="heat-failure" aria-labelledby="heat-failure-title" aria-describedby="heat-failure-detail">
-    <div class="eyebrow"><i class="marker"></i><span id="heat-failure-world"></span></div>
-    <h2 id="heat-failure-title"></h2>
-    <p id="heat-failure-detail"></p>
-    <div class="failure-tally"><span id="heat-failure-crowns" aria-hidden="true"></span><strong id="heat-failure-count"></strong></div>
-    <div class="failure-actions"><button type="button" id="heat-retry" class="primary" autofocus>Retry race ↗</button><button type="button" id="heat-easier" class="secondary"></button></div>
-    <div class="failure-links"><button type="button" id="heat-analysis">View analysis</button><button type="button" id="heat-train">Go to training</button></div>
-  </dialog>
   <dialog id="post-game" aria-labelledby="post-title">
+    <div class="post-switch" role="group" aria-label="Results view">
+      <label><input id="post-show-analysis" type="radio" name="post-view" aria-controls="analysis-content" checked><span>Force analysis</span></label>
+      <label><input id="post-show-outcome" type="radio" name="post-view" aria-controls="post-outcome"><span>Session result</span></label>
+    </div>
     <div class="post-scroll">
-      <section class="post-outcome" aria-label="Session outcome">
+      <section id="post-outcome" class="post-outcome" aria-label="Session outcome">
         <div class="post-heading"><div class="eyebrow"><i class="marker"></i><span id="analysis-course"></span></div><span id="post-place" hidden></span><div id="final-crown" hidden></div><h2 id="post-title" tabindex="-1">Flight analysis</h2></div>
         <ol id="post-podium" aria-label="Race podium" hidden></ol>
         <p id="analysis-result"></p>
@@ -144,18 +140,30 @@
     </div>
   </dialog>
   <dialog id="placement-test" aria-labelledby="placement-title">
-    <header><small>Campaign placement</small><h2 id="placement-title">Find my starting level</h2></header>
-    <button type="button" class="secondary" data-placement-close aria-label="Close starting-level test">×</button>
-    <p class="placement-detail"></p>
-    <section class="placement-telemetry" hidden aria-label="Force measurement">
-      <div class="placement-metrics">
-        <div><small data-force-caption>Live force</small><strong><span data-force-kg>—</span> <i>kg</i></strong><b data-force-pct>—% BW</b></div>
-        <div><small data-time-caption>Time left</small><strong data-test-time role="timer">7.0 s</strong></div>
-      </div>
-      <svg viewBox="0 0 400 85" preserveAspectRatio="none" aria-hidden="true"><path class="placement-grid" d="M0 2H400M0 42H400M0 83H400"/><polyline data-force-trace points=""/></svg>
-      <div class="placement-axis"><span>0 s</span><span>7 s</span></div>
+    <section class="placement-ladder" aria-label="Campaign level thresholds">
+      <h3>Level ladder <span>Force</span></h3>
+      <div class="placement-scale" role="list" aria-label="Level thresholds, highest first"></div>
     </section>
-    <footer><button class="primary" data-placement-action>Start test</button></footer>
+    <div class="placement-details">
+      <header class="placement-hero">
+        <small>Campaign placement</small><h2 id="placement-title">Unlock levels</h2>
+        <p class="placement-detail"></p>
+        <button type="button" class="secondary" data-placement-close aria-label="Close unlock test">×</button>
+      </header>
+      <div class="placement-setup"></div>
+      <div class="placement-instruments" hidden>
+        <div class="placement-metrics">
+          <div><small data-force-caption>Live force</small><strong><span data-force-kg>—</span> <em>kg</em></strong><b data-force-pct>—% BW</b></div>
+          <div class="placement-clock"><small data-time-caption>Time left</small><b data-test-time role="timer">7.0 s</b></div>
+        </div>
+        <div class="placement-unlock"><small data-unlock-caption>Level reached</small><strong data-current-world aria-live="polite"></strong><span data-next-world></span></div>
+        <div class="placement-chart"><h3>Force trace <span data-trace-scale></span></h3>
+          <svg viewBox="0 0 400 85" preserveAspectRatio="none" aria-hidden="true"><path class="placement-grid" d="M0 2H400M0 42H400M0 83H400"/><polygon class="placement-area" points=""/><polyline data-force-trace points=""/></svg>
+          <div class="placement-axis"><span>0 s</span><span>7 s</span></div>
+        </div>
+      </div>
+      <footer><button type="button" class="secondary" data-placement-retry hidden>↻ Retry test</button><button class="primary" data-placement-action>Start test</button></footer>
+    </div>
   </dialog>
   <dialog id="world-tour" closedby="none" aria-label="Level Map"></dialog>
   <dialog id="level-picker" aria-labelledby="picker-title">
