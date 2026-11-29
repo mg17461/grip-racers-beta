@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/grip-racers-beta/mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><title>Grip Racers — Neon Harbor</title>
 <link rel="preload" href="/grip-racers-beta/art/world-tour.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="/grip-racers-beta/assets/index-B2FjAyJN.js"></script>
+  <script type="module" crossorigin src="/grip-racers-beta/assets/index-d9D8Pv2j.js"></script>
 </head>
 <body>
 <div id="startup-status" role="status" style="position:fixed;z-index:100;inset:0;display:grid;place-content:center;background:#07101b;color:#e6f8ff;font:600 16px system-ui">Loading Grip Racers…</div>
@@ -31,13 +31,14 @@
       <button id="device-close" class="icon" type="button" aria-label="Close device controls" title="Close device controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <ol class="pair-steps" aria-label="Connection progress"><li>Choose device</li><li>Connect</li><li>Live force</li></ol>
-    <div class="pair-state"><svg class="pair-radio" aria-hidden="true" viewBox="0 0 32 32"><path d="m8 9 15 15-7 6V2l7 6L8 23"/></svg><div role="status" aria-live="polite"><strong id="pair-headline">Ready to pair</strong><p id="device-status">Wake your Progressor before opening the device list.</p></div></div>
+    <div class="pair-state"><svg class="pair-radio" aria-hidden="true" viewBox="0 0 32 32"><path d="m8 9 15 15-7 6V2l7 6L8 23"/></svg><div role="status" aria-live="polite"><strong id="pair-headline">Ready to pair</strong><p id="device-status">Wake your sensor before opening the device list.</p></div></div>
     <div class="device-readings" id="device-readings" hidden>
       <div><label for="body-mass">Your body weight</label><div class="mass-input"><input id="body-mass" type="number" min="0.1" step="any" inputmode="decimal" aria-describedby="mass-unit" autocomplete="off" required><span id="mass-unit">kg</span></div><button type="button" id="account-weight" class="secondary" hidden>Edit in Profile</button></div>
       <div><span class="reading-label">Live load</span><span id="live-load" class="live-load">— kgf</span><small id="home-load-pct"></small></div>
     </div>
     
     <div class="home-device-trace"><span id="home-load-caption">Sensor offline</span><svg viewBox="0 0 240 32" preserveAspectRatio="none" aria-hidden="true"><path id="home-load-trace"/></svg></div>
+    <small id="frez-notice" hidden>Unofficial app — not affiliated with or endorsed by Frez.</small>
     <p id="chrome-help" hidden></p>
     <div class="device-actions"><button id="device-connect" class="primary" type="button">Choose device</button><button id="device-done" class="primary" type="button" hidden>Done</button><button id="device-zero" class="secondary" type="button" hidden>Zero unloaded load</button><button id="device-disconnect" class="secondary" type="button" hidden>Disconnect</button></div>
   </section>
