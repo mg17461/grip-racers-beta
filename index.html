@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/grip-racers-beta/mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><title>Grip Racers — Neon Harbor</title>
+<link rel="preload" href="/grip-racers-beta/art/world-tour.webp" as="image" fetchpriority="high">
+  <script type="module" crossorigin src="/grip-racers-beta/assets/index-CboRl9G4.js"></script>
+</head>
+<body>
+<div id="startup-status" role="status" style="position:fixed;z-index:100;inset:0;display:grid;place-content:center;background:#07101b;color:#e6f8ff;font:600 16px system-ui">Loading Grip Racers…</div>
+<main id="flight" hidden>
+  <canvas id="scene" tabindex="-1" aria-label="Three-dimensional Neon Harbor race course"></canvas>
+  <div class="vignette"></div>
+  <ol id="race-order" aria-label="Live race order, leader on the right" hidden></ol>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 24 14 4h6L8 24zm10 0L24 4h6L18 24zm10 0L34 4h5L27 24z"/></svg>GRIP<span>RACERS</span></div>
+    <div class="header-actions">
+      <button class="icon" id="sound" aria-label="Enable sound" title="Enable sound"></button>
+      <button class="icon" id="pause" aria-label="Pause race" title="Pause race" hidden></button>
+      <button class="icon" id="fullscreen" aria-label="Toggle full screen" title="Toggle full screen"></button>
+      <button class="icon" id="exit-to-map" type="button" aria-label="Exit to Level Map" title="Exit to Level Map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" data-back-arrow hidden><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    </div>
+    <button class="device-toggle" id="device-toggle" type="button" aria-haspopup="dialog" aria-controls="device-panel" data-live="false">
+      <span class="device-glyph" aria-hidden="true"><i></i></span>
+      <span class="device-copy"><b id="device-label">Connect device</b><small id="device-summary" hidden></small></span>
+      <span class="device-enter" aria-hidden="true">›</span>
+    </button>
+  </header>
+  <section id="device-panel" class="device-panel" role="dialog" aria-labelledby="device-title" hidden>
+    <div class="device-heading">
+      <div><small class="pair-caption">Race input · Bluetooth</small><h2 id="device-title">Connect device</h2></div>
+      <button id="device-close" class="icon" type="button" aria-label="Close device controls" title="Close device controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ol class="pair-steps" aria-label="Connection progress"><li>Choose device</li><li>Connect</li><li>Live force</li></ol>
+    <div class="pair-state"><svg class="pair-radio" aria-hidden="true" viewBox="0 0 32 32"><path d="m8 9 15 15-7 6V2l7 6L8 23"/></svg><div role="status" aria-live="polite"><strong id="pair-headline">Ready to pair</strong><p id="device-status">Wake your Progressor before opening the device list.</p></div></div>
+    <div class="device-readings" id="device-readings" hidden>
+      <div><label for="body-mass">Your body weight</label><div class="mass-input"><input id="body-mass" type="number" min="0.1" step="any" inputmode="decimal" aria-describedby="mass-unit" autocomplete="off" required><span id="mass-unit">kg</span></div><button type="button" id="account-weight" class="secondary" hidden>Edit in Profile</button></div>
+      <div><span class="reading-label">Live load</span><span id="live-load" class="live-load">— kgf</span><small id="home-load-pct"></small></div>
+    </div>
+    
+    <div class="home-device-trace"><span id="home-load-caption">Sensor offline</span><svg viewBox="0 0 240 32" preserveAspectRatio="none" aria-hidden="true"><path id="home-load-trace"/></svg></div>
+    <p id="chrome-help" hidden></p>
+    <div class="device-actions"><button id="device-connect" class="primary" type="button">Choose device</button><button id="device-done" class="primary" type="button" hidden>Done</button><button id="device-zero" class="secondary" type="button" hidden>Zero unloaded load</button><button id="device-disconnect" class="secondary" type="button" hidden>Disconnect</button></div>
+  </section>
+  <section class="track hud">
+    <div class="circuit-heading"><div class="eyebrow" id="course-id">WORLD 01</div><h1 id="course-name">NEON HARBOR</h1>
+      <div class="track-meta">NIGHT CIRCUIT <b>/</b> <span id="mode-label">COMPETE</span></div>
+    </div>
+    <div class="telemetry">
+      <div class="stat pull-stat"><span>PULLS DONE</span><strong id="cycle">0 <small>/ 24</small></strong><div id="pull-marks" role="img" aria-label="0 of 24 pulls completed"></div></div>
+      <div class="race-time stat"><span>TIME LEFT</span><div class="remaining-clock"><i id="time-ring" aria-hidden="true"></i><strong id="time" role="timer" aria-label="Time remaining">4:00</strong></div></div>
+    </div>
+    <small id="simulation-label" hidden>Simulated input</small>
+    <div id="race-heats" hidden></div>
+    <section id="drill-readout" hidden aria-label="Round target"><small id="drill-round"></small><strong id="drill-target"></strong><span id="drill-bw"></span><p id="drill-phase" role="status"></p></section>
+    <div id="tier-legend" class="tier-legend"><span id="ring-range"></span>
+      <div id="nearest-ring"><span id="tier-status"></span><b id="tier-award"></b></div>
+    </div>
+    <div id="event" class="event" aria-live="polite"></div>
+  </section>
+  <section class="map hud" aria-label="Track map">
+    <div class="map-frame"><div class="map-title">Track map</div><canvas id="radar" width="360" height="218" aria-label="Overhead track map. The turquoise arrow marks your ship and its heading. Colored dots mark rivals."></canvas></div>
+    <div class="sector"><span>SECTOR <b id="sector">01</b></span><span aria-hidden="true">›</span><span id="meters" title="Total race distance">0 M</span></div>
+  </section>
+  <section class="instruments hud"><div class="speed-card"><div class="eyebrow">SPEED</div><div class="speed"><b id="speed">000</b><small>KM/H</small></div></div>
+    <div class="altitude-card"><span>ALTITUDE</span><b id="altitude">0 m</b></div>
+    <div id="side-meter"><div id="propulsion-meter"><div class="meter-label"><span id="charge-label">ALTITUDE SPEED BONUS</span><b id="charge">+0 km/h</b></div>
+    <div id="bar" class="bar" role="meter" aria-labelledby="charge-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div>
+    <div id="ring-score" hidden>RING PTS <b id="ring-points">0</b></div>
+  </section>
+  <div id="survival-rest" role="timer" aria-label="Rest remaining" hidden>REST <strong id="survival-rest-count">3</strong></div>
+  <div id="survival-tick" role="progressbar" aria-label="Time at or above target" aria-valuemin="0" aria-valuemax="100" hidden>
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle class="track" cx="32" cy="32" r="27"/>
+      <circle class="progress" cx="32" cy="32" r="27" pathLength="1" transform="rotate(-90 32 32) translate(0 64) scale(1 -1)"/>
+      <path class="outline" d="m18 32 9 10 19-21"/>
+      <path class="check" d="m18 32 9 10 19-21" pathLength="1"/>
+    </svg>
+  </div>
+  <div id="launch-cue" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span id="launch-caption"></span><strong id="launch-beat"></strong>
+  </div>
+
+  <section class="command hud">
+    <div class="power-console">
+  <div id="booster-bars" role="meter" aria-label="Booster charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden></div>
+    <div id="force-dial" aria-label="Grip force">
+      <div class="dial-readout"><span>Grip force <small id="force-hand"></small></span><div><strong id="gauge-load">—</strong> <small>kg</small></div><b id="gauge-pct">—% BW</b></div>
+      <div class="dial-rail" aria-hidden="true"><i></i></div>
+    </div>
+    </div>
+    <div id="rest-cue" hidden>
+      <span class="rest-title"><i aria-hidden="true"></i>REST</span>
+      <strong>Do not pull</strong>
+      <span class="rest-countdown"><span id="rest-until">Next pull in</span> <b id="rest-seconds">3.0 s</b></span>
+      <span class="rest-track" aria-hidden="true"><i id="rest-fill"></i></span>
+    </div>
+    <div id="ready">
+      <button type="button" id="open-levels" aria-haspopup="dialog" aria-controls="level-picker"><span class="grid-icon" id="levels-icon" aria-hidden="true"></span> <span id="level-summary"></span> <span aria-hidden="true">›</span></button>
+      <div id="home-protocol"></div>
+      <div id="grid-hand"></div><div class="start-row"><button id="start" class="primary" aria-describedby="grid-destination">START RACE <span>↗</span></button><button id="last-analysis" class="secondary" hidden>Previous result</button></div></div>
+    <small id="grid-destination" aria-live="polite"></small>
+    <div id="active" hidden><div id="next-gate" class="next-gate" hidden></div><div class="force-row"><label id="force-label" for="force">SIM FORCE</label><input id="force" type="range" min="0" max="25" step="0.05" value="0"><b id="effort">0% BW</b><time id="remaining" aria-label="Time until release">7.0 S</time></div><div id="hint" class="hint">Hold Space to pull · release to ease off</div></div>
+  </section>
+  <aside id="cinema-transport" hidden aria-label="Cinematic demo controls">
+    <strong>Cinematic demo</strong><select id="demo-band" aria-label="Preview band"><option value="auto">Auto flight</option><option value="0">Coast</option></select>
+    <button id="ab" aria-pressed="true">Cinematic</button><button id="hold-shot" aria-pressed="false">Hold frame</button><button id="exit-demo" aria-label="Exit demo">Exit</button>
+  </aside>
+  <dialog id="mix-dialog" aria-labelledby="mix-title"><form method="dialog"><h2 id="mix-title">Settings</h2><button class="secondary">Done</button></form><div id="mix-controls"></div></dialog>
+  <div id="dialog" class="dialog" hidden><div class="dialog-card" role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-detail pause-eligibility"><div class="eyebrow"><i class="marker"></i><span id="dialog-world">NEON HARBOR</span></div><h2 id="dialog-title"></h2><p id="dialog-detail"></p><p id="pause-eligibility" hidden></p><button id="end-review" class="secondary" hidden>END &amp; REVIEW</button><button id="continue" class="primary"></button><button type="button" id="restart" class="secondary" title="Return to the starting grid">Restart</button><button id="exit" class="secondary">Level Map</button></div></div>
+  <dialog id="drill-result" aria-labelledby="drill-result-title">
+    <h2 id="drill-result-title"></h2><p id="drill-result-detail"></p>
+    <div id="survival-result-content" hidden></div>
+    <div class="failure-actions"><button id="drill-retry" class="primary">Try again ↗</button><button id="drill-map" class="secondary">Level Map</button></div>
+  </dialog>
+  <dialog id="heat-failure" aria-labelledby="heat-failure-title" aria-describedby="heat-failure-detail">
+    <div class="eyebrow"><i class="marker"></i><span id="heat-failure-world"></span></div>
+    <h2 id="heat-failure-title"></h2>
+    <p id="heat-failure-detail"></p>
+    <div class="failure-tally"><span id="heat-failure-crowns" aria-hidden="true"></span><strong id="heat-failure-count"></strong></div>
+    <div class="failure-actions"><button type="button" id="heat-retry" class="primary" autofocus>Retry race ↗</button><button type="button" id="heat-easier" class="secondary"></button></div>
+    <div class="failure-links"><button type="button" id="heat-analysis">View analysis</button><button type="button" id="heat-train">Go to training</button></div>
+  </dialog>
+  <dialog id="post-game" aria-labelledby="post-title">
+    <div class="post-scroll">
+      <section class="post-outcome" aria-label="Session outcome">
+        <div class="post-heading"><div class="eyebrow"><i class="marker"></i><span id="analysis-course"></span></div><span id="post-place" hidden></span><div id="final-crown" hidden></div><h2 id="post-title" tabindex="-1">Flight analysis</h2></div>
+        <ol id="post-podium" aria-label="Race podium" hidden></ol>
+        <p id="analysis-result"></p>
+        <section id="post-heats" aria-label="Your heat results" hidden></section>
+      </section>
+      <section id="analysis-content" aria-label="Force analysis"></section>
+    </div>
+    <div class="post-actions"><button id="analysis-levels" class="secondary">Levels</button><button id="analysis-board" class="secondary" hidden>Leaderboard</button><button id="analysis-retry" class="primary">Race again ↗</button></div>
+  </dialog>
+  <dialog id="leaderboard" aria-label="Leaderboard"></dialog>
+  <dialog id="mode-intro" aria-labelledby="mode-intro-title" aria-describedby="mode-intro-description">
+    <button id="mode-intro-close" type="button" class="icon" aria-label="Close Survival setup"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="mode-intro-title" tabindex="-1">Survival</h2>
+    <p id="mode-intro-description">Fill the ring at the green plane, then rest. Each round gets harder. Miss a ring and your run ends.</p>
+    <div id="mode-hand-choice">
+      <h3>Choose your hand</h3>
+      <div id="survival-hand-options"></div><p id="survival-legacy-best" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="placement-test" aria-labelledby="placement-title">
+    <header><small>Campaign placement</small><h2 id="placement-title">Find my starting level</h2></header>
+    <button type="button" class="secondary" data-placement-close aria-label="Close starting-level test">×</button>
+    <p class="placement-detail"></p>
+    <section class="placement-telemetry" hidden aria-label="Force measurement">
+      <div class="placement-metrics">
+        <div><small data-force-caption>Live force</small><strong><span data-force-kg>—</span> <i>kg</i></strong><b data-force-pct>—% BW</b></div>
+        <div><small data-time-caption>Time left</small><strong data-test-time role="timer">7.0 s</strong></div>
+      </div>
+      <svg viewBox="0 0 400 85" preserveAspectRatio="none" aria-hidden="true"><path class="placement-grid" d="M0 2H400M0 42H400M0 83H400"/><polyline data-force-trace points=""/></svg>
+      <div class="placement-axis"><span>0 s</span><span>7 s</span></div>
+    </section>
+    <footer><button class="primary" data-placement-action>Start test</button></footer>
+  </dialog>
+  <dialog id="world-tour" closedby="none" aria-label="Level Map"></dialog>
+  <dialog id="level-picker" aria-labelledby="picker-title">
+    <header><div><small id="picker-mode"></small><h2 id="picker-title"></h2><div id="intensity-hand"></div></div><button type="button" id="close-levels" aria-label="Close level selector">×</button></header>
+    <div class="training-reference"><div><small>World benchmark</small><strong id="training-world"></strong></div><button type="button" id="world-training-target"></button></div>
+    <p id="training-rule"></p>
+    <div class="picker-tools"><strong id="band-heading" hidden>Intensity bands</strong><button type="button" id="completed-only" aria-pressed="false">✓ Achieved only</button></div>
+    <div id="intensity-carousel" hidden>
+      <button type="button" id="previous-range" aria-label="Previous intensity band">‹</button>
+      <div id="intensity-bands" role="group" aria-labelledby="band-heading"></div>
+      <button type="button" id="next-range" aria-label="Next intensity band">›</button>
+    </div>
+    <div class="level-progress"><span id="level-count"></span><progress id="level-progress" aria-label="Targets achieved"></progress><span id="picker-scale"></span></div>
+    <p id="picker-empty" hidden>No targets achieved for this hand and mode yet.</p>
+    <div id="level-grid" role="group" aria-labelledby="picker-title"></div>
+    <footer><span id="level-detail"></span><button id="apply-level" class="primary">Select level ↗</button></footer>
+  </dialog>
+  <div id="race-loading" role="status" hidden>Loading race graphics…</div>
+  <dialog id="fallback" aria-labelledby="graphics-title" aria-describedby="graphics-detail">
+    <h2 id="graphics-title">Race graphics unavailable</h2>
+    <p id="graphics-detail">Enable hardware acceleration or try a browser with WebGL 2 support.</p>
+    <div><button type="button" id="graphics-retry" class="primary">Try again</button> <button type="button" id="graphics-back">Level Map</button></div>
+  </dialog>
+</main>
+</body></html>
