@@ -8,10 +8,20 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grip Racers">
 <link rel="preload" href="/grip-racers-beta/art/world-tour.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="/grip-racers-beta/assets/index-BfVwTKJ6.js"></script>
+  <script type="module" crossorigin src="/grip-racers-beta/assets/index-mJnmYqy8.js"></script>
+  <link rel="stylesheet" crossorigin href="/grip-racers-beta/assets/index-BhCJXhd1.css">
 </head>
 <body>
 <div id="startup-status" role="status" style="position:fixed;z-index:100;inset:0;display:grid;place-content:center;background:#07101b;color:#e6f8ff;font:600 16px system-ui">Loading Grip Racers…</div>
+<section id="landscape-launch" aria-labelledby="landscape-title" hidden>
+  <div class="landscape-guide">
+    <img src="/grip-racers-beta/mark.svg" width="48" height="36" alt="Grip Racers">
+    <svg class="rotate-phone" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="28" y="13" width="40" height="70" rx="8"/><path d="M43 74h10"/></svg>
+    <h1 id="landscape-title">Turn your phone sideways</h1>
+    <p>Grip Racers opens when you rotate. If the screen stays upright, turn off rotation lock.</p>
+    <button type="button" id="portrait-continue">Continue in portrait</button>
+  </div>
+</section>
 <main id="flight" hidden>
   <canvas id="scene" tabindex="-1" aria-label="Three-dimensional Neon Harbor race course"></canvas>
   <div class="vignette"></div>
