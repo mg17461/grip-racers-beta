@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/grip-racers-beta/mark.svg"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><title>Grip Racers — Neon Harbor</title>
+<link rel="manifest" href="/grip-racers-beta/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/grip-racers-beta/icons/grip-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grip Racers">
 <link rel="preload" href="/grip-racers-beta/art/world-tour.webp" as="image" fetchpriority="high">
-  <script type="module" crossorigin src="/grip-racers-beta/assets/index-B38LeW4j.js"></script>
+  <script type="module" crossorigin src="/grip-racers-beta/assets/index-BfVwTKJ6.js"></script>
 </head>
 <body>
 <div id="startup-status" role="status" style="position:fixed;z-index:100;inset:0;display:grid;place-content:center;background:#07101b;color:#e6f8ff;font:600 16px system-ui">Loading Grip Racers…</div>
@@ -107,7 +112,10 @@
     <strong>Cinematic demo</strong><select id="demo-band" aria-label="Preview band"><option value="auto">Auto flight</option><option value="0">Coast</option></select>
     <button id="ab" aria-pressed="true">Cinematic</button><button id="hold-shot" aria-pressed="false">Hold frame</button><button id="exit-demo" aria-label="Exit demo">Exit</button>
   </aside>
-  <dialog id="mix-dialog" aria-labelledby="mix-title"><form method="dialog"><h2 id="mix-title">Settings</h2><button class="secondary">Done</button></form><div id="mix-controls"></div></dialog>
+  <dialog id="mix-dialog" aria-labelledby="mix-title"><form method="dialog"><h2 id="mix-title">Settings</h2><button class="secondary">Done</button></form><button type="button" id="mobile-fullscreen" class="secondary" hidden>Enter full screen</button><section id="mobile-install" hidden>
+    <button type="button" id="install-game" class="secondary" aria-controls="install-guide">Install Grip Racers</button>
+    <p id="install-guide" role="status" hidden></p>
+  </section><div id="mix-controls"></div></dialog>
   <div id="dialog" class="dialog" hidden><div class="dialog-card" role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-detail pause-eligibility"><div class="eyebrow"><i class="marker"></i><span id="dialog-world">NEON HARBOR</span></div><h2 id="dialog-title"></h2><p id="dialog-detail"></p><p id="pause-eligibility" hidden></p><button id="end-review" class="secondary" hidden>END &amp; REVIEW</button><button id="continue" class="primary"></button><button type="button" id="restart" class="secondary" title="Return to the starting grid">Restart</button><button id="exit" class="secondary">Level Map</button></div></div>
   <dialog id="drill-result" aria-labelledby="drill-result-title">
     <h2 id="drill-result-title"></h2><p id="drill-result-detail"></p>
